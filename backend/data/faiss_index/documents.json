@@ -1,0 +1,44 @@
+[
+  {
+    "content": "E-COMMERCE STORE PRODUCT CATALOG ================================= ELECTRONICS ----------- Product: Wireless Bluetooth Headphones Pro SKU: WH-001 Price: $79.99 In Stock: Yes (45 units) Description: Premium over-ear headphones with active noise cancellation, 30-hour battery life, and crystal-clear sound quality. Compatible with all Bluetooth devices. Features: - Active Noise Cancellation - 30-hour battery life - Quick charge (10 min = 3 hours) - Memory foam ear cushions - Foldable design Warranty: 2 years Product: Smart Watch Ultra SKU: SW-002 Price: $249.99 In Stock: Yes (23 units) Description: Advanced fitness and health tracking smartwatch with GPS, heart rate monitor, and 7-day battery life. Water resistant to 50m.",
+    "source": "products.txt",
+    "chunk_index": 0,
+    "char_count": 727,
+    "document_id": "products.txt_0"
+  },
+  {
+    "content": "th tracking smartwatch with GPS, heart rate monitor, and 7-day battery life. Water resistant to 50m. Features: - GPS tracking - Heart rate & SpO2 monitoring - 7-day battery - 50+ sport modes - Sleep tracking Warranty: 1 year Product: 4K Webcam SKU: CAM-003 Price: $89.99 In Stock: Low stock (8 units) Description: Professional 4K webcam with auto-focus, noise reduction microphones, and wide-angle lens. Perfect for video calls and streaming. Features: - 4K resolution - Auto-focus - Dual noise-cancelling mics - Wide 90° field of view - Privacy shutter Warranty: 1 year HOME & LIVING ------------- Product: Ergonomic Office Chair SKU: CHAIR-004 Price: $299.99 In Stock: Yes (12 units) Description: Fully adjustable ergonomic chair with lumbar support, breathable mesh back, and padded armrests.",
+    "source": "products.txt",
+    "chunk_index": 1,
+    "char_count": 795,
+    "document_id": "products.txt_1"
+  },
+  {
+    "content": "on: Fully adjustable ergonomic chair with lumbar support, breathable mesh back, and padded armrests. Supports up to 300 lbs. Features: - Adjustable lumbar support - Breathable mesh - Reclining back (90°-135°) - Height adjustable - 5-year warranty on frame Warranty: 5 years Product: Smart LED Desk Lamp SKU: LAMP-005 Price: $45.99 In Stock: Yes (67 units) Description: Modern desk lamp with adjustable brightness, color temperature, and USB charging port. Touch controls and timer function. Features: - 5 brightness levels - 3 color temperatures - USB charging port - 1-hour auto timer - Energy efficient LED Warranty: 2 years Product: Air Purifier HEPA SKU: AIR-006 Price: $159.99 In Stock: Yes (18 units) Description: Quiet air purifier for rooms up to 500 sq ft.",
+    "source": "products.txt",
+    "chunk_index": 2,
+    "char_count": 765,
+    "document_id": "products.txt_2"
+  },
+  {
+    "content": "6 Price: $159.99 In Stock: Yes (18 units) Description: Quiet air purifier for rooms up to 500 sq ft. True HEPA filter removes 99.97% of dust, pollen, and allergens. Features: - True HEPA filter - 500 sq ft coverage - Ultra quiet (<25dB) - Filter replacement indicator - Night mode Warranty: 2 years ACCESSORIES ----------- Product: USB-C Hub 7-in-1 SKU: HUB-007 Price: $49.99 In Stock: Yes (89 units) Description: Versatile USB-C hub with HDMI 4K, 3 USB-A ports, SD card reader, and 100W power delivery pass-through. Features: - HDMI 4K@60Hz - 3x USB-A 3.0 - SD/MicroSD card reader - 100W power delivery - Aluminum construction Warranty: 1 year Product: Laptop Stand Adjustable SKU: STAND-008 Price: $35.99 In Stock: Yes (34 units) Description: Portable aluminum laptop stand with 6 height",
+    "source": "products.txt",
+    "chunk_index": 3,
+    "char_count": 789,
+    "document_id": "products.txt_3"
+  },
+  {
+    "content": "008 Price: $35.99 In Stock: Yes (34 units) Description: Portable aluminum laptop stand with 6 height adjustments. Compatible with laptops 10-17 inches. Folds flat for travel. Features: - 6 height levels - Aluminum alloy - Anti-slip pads - Folds to 1 inch thick - Supports up to 44 lbs Warranty: 1 year Product: Wireless Charging Pad SKU: CHARGE-009 Price: $24.99 In Stock: Low stock (5 units) Description: Fast wireless charging pad compatible with all Qi-enabled devices. LED indicator and temperature control. Features: - 15W fast charging - Qi certified - LED status indicator - Temperature protection - Case-friendly (up to 5mm) Warranty: 1 year STORE POLICIES ============== Shipping: - Free shipping on orders over $50 - Standard shipping (5-7 business days): $5.99 - Express shipping (2-3",
+    "source": "products.txt",
+    "chunk_index": 4,
+    "char_count": 795,
+    "document_id": "products.txt_4"
+  },
+  {
+    "content": "e shipping on orders over $50 - Standard shipping (5-7 business days): $5.99 - Express shipping (2-3 business days): $12.99 - Same-day delivery available in select cities Returns: - 30-day return window for unused items - Original packaging required - Free return shipping on defective items - Refunds processed within 5-7 business days Payment: - Credit/Debit cards (Visa, MasterCard, Amex) - PayPal - Apple Pay & Google Pay - Buy now, pay later with Klarna Customer Service: - Email: support@store.com - Phone: 1-800-123-4567 (Mon-Fri 9am-6pm EST) - Live chat available on website",
+    "source": "products.txt",
+    "chunk_index": 5,
+    "char_count": 582,
+    "document_id": "products.txt_5"
+  }
+]

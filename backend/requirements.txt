@@ -1,0 +1,41 @@
+# FastAPI
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# LangChain
+langchain==0.1.0
+langchain-community==0.0.12
+langchain-core==0.1.15
+
+# LLM Providers
+groq==0.4.0
+google-generativeai==0.3.2
+
+# Embeddings
+sentence-transformers==2.2.2
+transformers==4.36.0
+torch==2.1.0
+huggingface-hub==0.20.0
+
+# Vector Store
+faiss-cpu==1.7.4
+pinecone-client==2.2.4
+
+# Document Processing
+pypdf==3.17.4
+unstructured==0.11.0
+python-docx==1.1.0
+beautifulsoup4==4.12.2
+requests==2.31.0
+
+# Environment
+python-dotenv==1.0.0
+
+# Validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# Utilities
+aiofiles==23.2.0
+httpx==0.26.0

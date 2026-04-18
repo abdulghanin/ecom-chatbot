@@ -1,0 +1,157 @@
+name: Deploy RAG Chatbot
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: '20'
+  PYTHON_VERSION: '3.11'
+
+jobs:
+  # Backend Tests
+  backend-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('backend/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pytest pytest-asyncio httpx
+
+      - name: Run tests
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          # Add tests when available
+          echo "Tests would run here"
+          # pytest tests/
+
+  # Frontend Build
+  frontend-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linter
+        run: npm run lint
+
+      - name: Build frontend
+        env:
+          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL }}
+        run: npm run build
+
+  # Deploy Frontend to Vercel
+  deploy-frontend:
+    needs: [backend-tests, frontend-build]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: ./frontend
+
+  # Deploy Backend to AWS EC2
+  deploy-backend:
+    needs: [backend-tests]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.AWS_SSH_KEY }}
+
+      - name: Add host to known hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H ${{ secrets.AWS_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy to AWS EC2
+        env:
+          AWS_HOST: ${{ secrets.AWS_HOST }}
+          AWS_USERNAME: ${{ secrets.AWS_USERNAME }}
+        run: |
+          # SSH into server and deploy
+          ssh $AWS_USERNAME@$AWS_HOST << 'EOF'
+            cd /opt/rag-chatbot || exit 1
+
+            # Pull latest code
+            git pull origin main
+
+            # Create .env file from secrets
+            cat > backend/.env <<ENVFILE
+          GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}
+          MODEL=${{ secrets.MODEL }}
+          TEMPERATURE=0.7
+          MAX_TOKENS=4096
+          VECTOR_STORE_TYPE=faiss
+          FAISS_INDEX_PATH=/app/data/faiss_index
+          PINECONE_API_KEY=${{ secrets.PINECONE_API_KEY }}
+          PINECONE_ENVIRONMENT=${{ secrets.PINECONE_ENVIRONMENT }}
+          GOOGLE_API_KEY=${{ secrets.GOOGLE_API_KEY }}
+          API_HOST=0.0.0.0
+          API_PORT=8000
+          DEBUG=false
+          ENVFILE
+
+            # Rebuild and restart containers
+            docker-compose -f docker/docker-compose.yml down
+            docker-compose -f docker/docker-compose.yml build
+            docker-compose -f docker/docker-compose.yml up -d
+
+            # Cleanup old images
+            docker system prune -f
+
+            echo "Deployment complete!"
+          EOF
+
+      - name: Verify deployment
+        run: |
+          sleep 10
+          curl -f http://${{ secrets.AWS_HOST }}:8000/health || exit 1
